@@ -1,6 +1,6 @@
 services:
-  summarization_server:
-    container_name: translator_server_container
+  translator_server:
+    container_name: translator_server
     image: translator_server:19.08.2024
     build:
       context: .
@@ -8,7 +8,7 @@ services:
     privileged: true
     restart: on-failure:5
     ports:
-      - "5001:5001"
+      - "6050:6050"
     deploy:
       resources:
         reservations:
@@ -16,7 +16,9 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-
+    environment:
+      - PORT=6050
+      - CUDA_DEVICE=0
     # volumes:
     #   - type: bind
     #     source: app
