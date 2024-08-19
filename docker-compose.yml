@@ -1,0 +1,25 @@
+services:
+  summarization_server:
+    container_name: translator_server_container
+    image: translator_server:19.08.2024
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    privileged: true
+    restart: on-failure:5
+    ports:
+      - "5001:5001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    # volumes:
+    #   - type: bind
+    #     source: app
+    #     target: /home/ubuntu/language_detection/app
+
+    network_mode: "host"
