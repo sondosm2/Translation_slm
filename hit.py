@@ -3,17 +3,19 @@ import uuid
 import json
 from time import time
 import os
+port = os.environ.get("PORT", 6050)
+
 request_body = {
     "id": "123sdrf",
-    "text": "hi there",
-    "scr_lang": "sdf",
-    "trg_lang":"fff"
+    "text": "مرحبا.اهلا",
+    "scr_lang": "ar",
+    "trg_lang":"en"
     }
 
 
 def translation():
     endpoint = "translation"
-    PORT = 5001
+    PORT = port
     host = f'http://localhost:{PORT}/{endpoint}'
     r = requests.post(host, json=request_body)
     
