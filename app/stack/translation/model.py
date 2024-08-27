@@ -5,18 +5,18 @@ from nltk import sent_tokenize
 import sys
 from server_logger import get_custom_logger
 LOGGER = get_custom_logger(__name__)
-cuda_n = int(os.environ.get("CUDA_DEVICE", 0))
-# cuda_n=cuda_n.astype('int')
+device = 'cuda'
+
 dir_path = os.path.dirname(os.path.realpath(__file__))
 class translator(object):
     def __init__(self):
         self.path = f'{dir_path}/weights'
         self.tokenizer = AutoTokenizer.from_pretrained(self.path)
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.path).to(cuda_n)
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.path).to(device)
     def translate_ar(self,text,scr_lang,trg_lang):
         # Encode the input text
         self.tokenizer.src_lang=scr_lang
-        inputs = self.tokenizer(text, return_tensors="pt").to(cuda_n)
+        inputs = self.tokenizer(text, return_tensors="pt").to(device)
         # Generate translation
         trans_ids = self.model.generate(**inputs,forced_bos_token_id=self.tokenizer.convert_tokens_to_ids(trg_lang),num_beams=3,early_stopping=True,do_sample=False,max_length=1024)
         translate = self.tokenizer.batch_decode(trans_ids, skip_special_tokens=True,clean_up_tokenization_spaces=True)

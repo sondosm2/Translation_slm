@@ -18,7 +18,7 @@ services:
               capabilities: [gpu]
     environment:
       - PORT=6050
-      - CUDA_DEVICE=0
+      - CUDA_VISIBLE_DEVICES=1
     # volumes:
     #   - type: bind
     #     source: app
