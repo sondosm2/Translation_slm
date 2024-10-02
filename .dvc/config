@@ -1,0 +1,6 @@
+[core]
+    remote = kemet_gdrive
+['remote "kemet_gdrive"']
+    url = gdrive://1hBwkqgsgWGTtBZYjltksVm2UguR3Lfgq
+    gdrive_acknowledge_abuse = true
+    gdrive_user_credentials_file = myremote-credentials.json
